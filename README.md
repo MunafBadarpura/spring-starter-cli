@@ -31,7 +31,7 @@ curl -fsSL https://github.com/MunafBadarpura/spring-starter-cli/releases/latest/
 
 Run `sb --version`. The installer uses `~/.sb/bin` and updates your shell profile. For other shells, add that directory to PATH manually.
 
-**Updates** — rerun the install command. To pin a release replace `latest/download` with `download/v0.1.0`. The commands execute a script from GitHub. Review the [release assets](https://github.com/MunafBadarpura/spring-starter-cli/releases) first if you prefer. Each installer checks the archive against its embedded SHA-256 before extraction. To install manually, extract the release ZIP and run `.\install.ps1` or `sh install.sh` inside it. Use `sh install.sh --no-profile` to manage PATH yourself.
+**Updates** — rerun the install command. To pin a release replace `latest/download` with `download/v0.1.1`. The commands execute a script from GitHub. Review the [release assets](https://github.com/MunafBadarpura/spring-starter-cli/releases) first if you prefer. Each installer checks the archive against its embedded SHA-256 before extraction. To install manually, extract the release ZIP and run `.\install.ps1` or `sh install.sh` inside it. Use `sh install.sh --no-profile` to manage PATH yourself.
 
 ## Your first API
 
