@@ -6,7 +6,7 @@ import java.util.*;
 import org.w3c.dom.Element;
 
 public final class Main {
-  static final String VERSION = "0.1.1";
+  static final String VERSION = "0.1.2";
   static final boolean WINDOWS = File.separatorChar == '\\';
   static final String HELP =
       """

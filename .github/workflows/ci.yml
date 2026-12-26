@@ -56,7 +56,8 @@ jobs:
         shell: bash
         run: |
           set -eu
-          unzip -q dist/*.zip -d release
+          mkdir release
+          (cd release && jar xf ../dist/*.zip)
           cli=(release/*/bin/sb.jar)
           java -jar "$cli" init smoke --deps web --java "${{ matrix.java }}"
           cd smoke
@@ -84,3 +85,4 @@ jobs:
           set -eu
           test -f "dist/sb-${GITHUB_REF_NAME#v}.zip"
           gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --verify-tag --title "Spring Starter CLI $GITHUB_REF_NAME" --notes "See the README for one-command installation on Windows, macOS and Linux. Requires JDK 17+."
+
