@@ -1,0 +1,28 @@
+name: Publish verified 0.1.2
+on: workflow_dispatch
+permissions:
+  actions: read
+  contents: write
+  id-token: write
+  attestations: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.repository == 'MunafBadarpura/spring-starter-cli'
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: sb-distribution
+          run-id: 51945287341
+          github-token: ${{ github.token }}
+          path: dist
+      - run: |
+          cd dist
+          echo '896942069fe4c9f612c682f38935cba07a671f5c264efc33762af12e3a6965cf  sb-0.1.2.zip' | sha256sum -c -
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: 'dist/*'
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.1.2 dist/* --repo "$GITHUB_REPOSITORY" --verify-tag --title 'Spring Starter CLI 0.1.2' --notes 'Install from the README on Windows, macOS or Linux. Tested on Windows and Ubuntu in run 51945287341 and Intel macOS in run 51946406420 with JDK 17, 21 and 25. Generated Spring Boot apps passed Maven verify on all nine combinations.'
