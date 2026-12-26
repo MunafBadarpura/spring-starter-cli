@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+if [ -n "${JAVA_HOME:-}" ]; then
+  PATH="$JAVA_HOME/bin:$PATH"
+  export PATH
+fi
+command -v java >/dev/null && command -v javac >/dev/null || {
+  echo 'sb requires JDK 17+. Set JAVA_HOME or add its bin directory to PATH.' >&2
+  exit 1
+}
+exec java -jar "$(dirname "$0")/sb.jar" "$@"

@@ -1,0 +1,7 @@
+/build/
+/dist/
+/SHA256SUMS
+/bin/*.jar
+.idea/
+*.iml
+.DS_Store
